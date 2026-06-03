@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schema Storico — Dopoguerra e Guerra Fredda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #eeeae2;
+    --surface2: #e4e0d6;
+    --border: #ccc7ba;
+    --gold: #8a6d2f;
+    --gold-light: #a07d38;
+    --ink: #1e1c18;
+    --ink-mid: #3d3a32;
+    --ink-dim: #7a7468;
+    --red: #8c2b22;
+    --blue: #1d3f6e;
+    --blue-light: #2c5a9e;
+    --green: #245c3a;
+    --accent: #5a3d7a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink-mid);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.85;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 72px 48px 52px;
+    text-align: center;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--gold-light);
+    margin: 28px auto 0;
+    opacity: 0.7;
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9a9080;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #f0ece3;
+  }
+  header h1 em { color: #c9a84c; font-style: italic; }
+  header .desc {
+    margin-top: 20px;
+    font-size: 1.05rem;
+    color: #9a9080;
+    font-style: italic;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    padding: 13px 24px;
+    color: #9a9080;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: #c9a84c;
+    border-bottom-color: #c9a84c;
+  }
+
+  /* LAYOUT */
+  main { max-width: 820px; margin: 0 auto; padding: 0 28px 100px; }
+
+  /* SECTION */
+  .section { margin-top: 80px; padding-top: 12px; }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+  }
+  .section-lead {
+    font-size: 1.07rem;
+    color: var(--ink-dim);
+    font-style: italic;
+    margin: 18px 0 36px;
+    padding-left: 18px;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* SUBSECTION */
+  .subsection { margin-bottom: 52px; }
+  .subsection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    margin-top: 42px;
+  }
+
+  /* PROSE */
+  p { margin-bottom: 18px; color: var(--ink-mid); }
+  p + p { text-indent: 1.5em; }
+  strong { color: var(--ink); font-weight: 600; }
+  em { font-style: italic; }
+
+  /* PULL QUOTE */
+  .pull {
+    margin: 36px 0;
+    padding: 24px 32px;
+    border-left: 4px solid var(--gold);
+    background: var(--surface);
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    border-radius: 0 4px 4px 0;
+  }
+  .pull strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .pull.red { border-left-color: var(--red); }
+  .pull.red strong { color: var(--red); }
+  .pull.blue { border-left-color: var(--blue-light); }
+  .pull.blue strong { color: var(--blue-light); }
+  .pull.green { border-left-color: var(--green); }
+  .pull.green strong { color: var(--green); }
+
+  /* SCHEMA RIQUADRO — usato con parsimonia */
+  .schema-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 28px 0;
+    font-size: 0.96rem;
+  }
+  .schema-box h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .schema-box ul { list-style: none; padding: 0; }
+  .schema-box ul li {
+    padding: 6px 0 6px 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    line-height: 1.5;
+  }
+  .schema-box ul li:last-child { border-bottom: none; }
+  .schema-box ul li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .schema-box p { margin-bottom: 8px; }
+  .schema-box p:last-child { margin-bottom: 0; }
+
+  /* DOPPIO SCHEMA (per confronti) */
+  .dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .dual .schema-box { margin: 0; }
+  .dual .schema-box.left h4 { color: var(--blue-light); }
+  .dual .schema-box.right h4 { color: var(--red); }
+
+  /* DETAILS */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 18px 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  summary {
+    padding: 13px 18px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.2rem; color: var(--gold); font-weight: 300; }
+  details[open] summary::after { content: '−'; }
+  details[open] summary { border-bottom: 1px solid var(--border); }
+  .acc-body { padding: 20px 22px; font-size: 0.97rem; }
+  .acc-body p { margin-bottom: 12px; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body p + p { text-indent: 0; }
+
+  /* DATA TAG */
+  .dtag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--ink);
+    color: #c9a84c;
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .dtag.red { background: var(--red); color: #fde8e5; }
+  .dtag.blue { background: var(--blue); color: #d0e0f8; }
+  .dtag.green { background: var(--green); color: #d0f0e0; }
+
+  /* HR decorativo */
+  .ornament {
+    text-align: center;
+    color: var(--border);
+    font-size: 1.2rem;
+    letter-spacing: 12px;
+    margin: 44px 0;
+    user-select: none;
+  }
+
+  @media (max-width: 640px) {
+    .dual { grid-template-columns: 1fr; }
+    header { padding: 48px 20px 36px; }
+    main { padding: 0 18px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-label">Schema storico · Novecento</p>
+  <h1>Dalla <em>Shoah</em> alla<br>Guerra Fredda</h1>
+  <p class="desc">Analisi della Shoah, del dopoguerra italiano e della nascita della Repubblica, e della contrapposizione bipolare tra USA e URSS.</p>
+</header>
+
+<nav>
+  <a href="#shoah">I · La Shoah</a>
+  <a href="#italia">II · L'Italia del dopoguerra</a>
+  <a href="#guerra-fredda">III · La Guerra Fredda</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SEZIONE I — LA SHOAH -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="shoah">
+  <p class="section-eyebrow">Sezione I</p>
+  <h2 class="section-title">La Shoah — Lo sterminio sistematico degli ebrei</h2>
+  <p class="section-lead">La persecuzione degli ebrei non è un fatto improvviso né irrazionale: nasce da una precisa costruzione ideologica e si trasforma, grazie alle opportunità offerte dalla guerra, in un piano di annientamento industriale.</p>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Una questione di parole</h3>
+    <p>Prima ancora di entrare nei fatti, vale la pena soffermarsi sulla terminologia, perché le parole che scegliamo per nominare un evento ne rivelano la comprensione. Lo sterminio degli ebrei europei viene indicato con tre termini diversi. Il più antico è <strong>Olocausto</strong>, derivato dal greco: indica il sacrificio bruciato offerto a Dio. È una parola che dalla fine degli anni Ottanta è stata progressivamente abbandonata dalla comunità ebraica, proprio perché accosta il genocidio a un'offerta religiosa, quasi come se avesse un senso trascendente — il che è inaccettabile. Al suo posto si è affermato il termine <strong>Shoah</strong>, ebraico biblico, che nella Bibbia indica semplicemente una catastrofe improvvisa: una distruzione senza significato superiore, senza scopo redentivo. È la parola preferita perché è neutra e rispettosa. Sul piano giuridico, invece, l'evento viene classificato come <strong>genocidio</strong>: termine tecnico-legale che indica l'eliminazione intenzionale e sistematica di un gruppo etnico, e che nasce proprio nei processi di Norimberga per descrivere quanto era accaduto.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La logica ideologica: perché gli ebrei?</h3>
+    <p>Per capire come sia stato possibile organizzare lo sterminio di sei milioni di persone, bisogna partire dall'ideologia che lo ha reso concepibile. Per Hitler e per il nazismo, gli ebrei non erano semplicemente una minoranza religiosa: erano la causa di tutti i mali che affliggevano la Germania — la sconfitta nella Prima guerra mondiale, la crisi economica, l'instabilità politica della Repubblica di Weimar. Su questo si innesta una visione biologica del mondo: gli ebrei rappresentano una minaccia alla purezza della razza ariana, che il nazismo concepisce come superiore e destinata al dominio. Non si tratta, però, solo di una propaganda esterna: questa visione viene interiorizzata dall'apparato statale, dall'esercito, e da una parte significativa della popolazione tedesca, creando le condizioni perché l'orrore possa compiersi senza opposizione sistemica dall'interno.</p>
+    <p>È fondamentale capire che <strong>la guerra non è il pretesto dello sterminio, ma la sua opportunità</strong>. Nei tempi di pace il regime aveva agito con mezzi politici e sociali; la guerra offre la copertura, i mezzi logistici e la distanza morale necessari per realizzare scientificamente un crimine su larga scala.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">L'escalation: da persecuzione a sterminio</h3>
+    <p>La Shoah non nasce come piano precostituito fin dall'inizio: è il risultato di un'escalation progressiva che segue la logica delle opportunità politiche e militari. Negli anni Trenta il regime si limita a espellere gli ebrei dalla vita pubblica tedesca attraverso leggi discriminatorie (le Leggi di Norimberga del 1935), intimidazioni e violenze, imponendo loro di cucirsi la stella gialla sugli abiti per renderli riconoscibili. L'obiettivo, in questa prima fase, è semplicemente allontanare gli ebrei dalla Germania.</p>
+    <p>Con l'invasione della Polonia nel 1939 la situazione cambia radicalmente. <span class="dtag">Settembre 1939</span> il generale Heydrich invia una circolare alle unità operative in Polonia: gli ebrei devono essere trasportati dalle campagne alle grandi città e rinchiusi nei ghetti, i quartieri isolati della tradizione medievale ripristinati come strumento di controllo. Heydrich chiama esplicitamente questa operazione di concentrazione un «prerequisito per la soluzione finale» — la prima comparsa di quella formula sinistra. Nel ghetto di Varsavia vengono ammassate oltre 500.000 persone, il trenta per cento dell'intera popolazione della città, la comunità ebraica più grande d'Europa. Le condizioni sono deliberatamente disumane: sovraffollamento, igiene inesistente, fame sistematica, muri e filo spinato per impedire la fuga. Nella primavera del 1943, di fronte all'imminente deportazione totale, gli ebrei del ghetto insorgono — è la più grande rivolta ebraica contro i nazisti. I tedeschi la soffocano nel sangue e radono il ghetto al suolo.</p>
+    <p>Nel frattempo il regime cerca soluzioni più «definitive». Nel 1940, dopo la caduta della Francia, viene elaborato il <strong>Piano Madagascar</strong>: deportare tutti gli ebrei europei sull'isola coloniale francese. Il progetto viene abbandonato per ragioni logistiche e militari. Si pensa poi di deportarli nei territori sovietici occupati, ma anche questo si rivela impraticabile. <span class="dtag">Estate 1941</span> Con l'invasione dell'URSS si passa direttamente alle fucilazioni di massa: le unità operative delle SS (gli <em>Einsatzgruppen</em>) seguono l'esercito e massacrano sul posto gli ebrei dei territori conquistati. Ma questo metodo ha limiti evidenti: mette a stretto contatto i soldati con le sofferenze delle vittime, creando traumi psicologici, e pone enormi problemi logistici di smaltimento dei cadaveri. Non è scalabile.</p>
+
+    <div class="pull red">
+      <strong>20 gennaio 1942 — Conferenza di Wannsee</strong>
+      I principali gerarchi nazisti, tra cui Eichmann, si riuniscono a Wannsee e pianificano una linea d'azione «più economica, veloce e risolutiva»: la «soluzione finale della questione ebraica». Il risultato è il sistema dei campi di sterminio, affiancato a quello già esistente dei campi di concentramento.
+    </div>
+
+    <h3 class="subsection-title">La macchina dello sterminio: un'organizzazione industriale</h3>
+    <p>La Shoah è stata definita dagli storici un'organizzazione quasi industriale, e l'analogia è precisa: le diverse fasi possono essere accostate a quelle di una catena di montaggio. Prima la schedatura e l'identificazione, poi la concentrazione nei ghetti per indebolire fisicamente le vittime, poi la deportazione attraverso le ferrovie — che dal 1942 vengono sistematicamente dirottate dal trasporto militare a quello dei deportati verso i campi dell'Europa orientale — e infine lo sterminio.</p>
+    <p>I primi campi attivati dopo Wannsee sono Belzec, Sobibor e Treblinka. Ma il simbolo assoluto dell'orrore è <strong>Auschwitz-Birkenau</strong>: dal 1942 è dotato di quattro camere a gas in funzione ininterrotta fino al novembre 1944, capaci di uccidere fino a seimila persone al giorno con lo Zyklon B. Non a caso viene definito «fabbrica della morte». Prima dell'arrivo dei sovietici, i nazisti cercano di cancellare le prove: distruggono fotografie e camere a gas, e trasferiscono i prigionieri verso ovest in marce forzate massacranti. Ma il 27 gennaio 1945 l'Armata Rossa libera il campo e trova superstiti in condizioni disperate, cumuli di abiti, oggetti personali e documenti: le immagini iniziano a circolare nel mondo, provocando un'indignazione che non si spegnerà.</p>
+    <p>Un dettaglio rivela la profondità morale dell'abisso: a bruciare i corpi nei forni crematori sono altri ebrei prigionieri, i cosiddetti <em>Sonderkommando</em>, obbligati a partecipare al proprio sterminio e a occultare le prove. Il numero totale dei morti è di <strong>sei milioni di ebrei europei</strong>.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SEZIONE II — DOPOGUERRA ITALIANO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="italia">
+  <p class="section-eyebrow">Sezione II</p>
+  <h2 class="section-title">Il Dopoguerra in Italia e la nascita della Repubblica</h2>
+  <p class="section-lead">L'Italia esce dalla guerra come un paese spezzato in due: distrutta materialmente, lacerata da una guerra civile, divisa tra un Nord animato dal desiderio di rinnovamento e un Sud schiacciato dalla miseria. Eppure in pochi anni costruisce istituzioni democratiche e avvia una crescita economica straordinaria.</p>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Le condizioni del paese</h3>
+    <p>La fine della guerra lascia l'Italia in uno stato di devastazione materiale e morale. I bombardamenti alleati, la guerra civile tra partigiani e fascisti, e l'occupazione tedesca hanno distrutto infrastrutture, strade, ferrovie, ponti. Nelle fabbriche del Nord la produzione è crollata. L'inflazione dilaga, i beni di prima necessità scarseggiano, e gran parte della popolazione è costretta a rivolgersi al mercato nero. La disoccupazione alimenta la criminalità, e in molte zone si consumano violenze spontanee contro gli ex fascisti.</p>
+    <p>La divisione tra Nord e Sud del paese, già strutturale prima della guerra, esce accentuata dal conflitto. L'Italia settentrionale ha vissuto la Resistenza e ne porta il segno: c'è un forte desiderio di rinnovamento politico e sociale, quello che viene chiamato il <strong>«vento del Nord»</strong>. Il Sud, dove i partiti antifascisti sono meno radicati e l'autorità della monarchia è ancora forte, sente meno questa spinta. Eppure anche lì la situazione è esplosiva: braccianti e contadini danno vita a un movimento di occupazione delle terre incolte, che provoca la violenta reazione dei proprietari fondiari, appoggiati dalle forze dell'ordine e — soprattutto in Sicilia — dalla mafia.</p>
+    <p>Proprio la mafia è un capitolo a parte. Fin dallo sbarco alleato in Sicilia nel 1943, le autorità americane avevano stretto rapporti con le organizzazioni mafiose per garantirsi il controllo del territorio. Nel dopoguerra la mafia sostiene il movimento indipendentista siciliano e reagisce con violenza alla rinascita delle organizzazioni contadine di sinistra. L'episodio più emblematico è la <strong>strage di Portella della Ginestra</strong> del 1° maggio 1947: i contadini erano riuniti lì per festeggiare la vittoria di una lista di sinistra alle elezioni regionali quando gli uomini di Salvatore Giuliano aprono il fuoco, uccidendo undici persone e ferendone sessantacinque.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La rinascita dei partiti e il nuovo panorama politico</h3>
+    <p>Con la caduta del fascismo rinascono i partiti di massa, dando avvio a una nuova stagione democratica. Il panorama che emerge è complesso e vivace, dominato da tre grandi forze che si contendono la guida del paese.</p>
+    <p>Il <strong>Partito Comunista Italiano</strong>, guidato da Palmiro Togliatti, può contare su un radicamento profondo tra i lavoratori e su una rete di autorevoli intellettuali. Si è impegnato attivamente nella lotta partigiana, il che gli garantisce un capitale di legittimità morale enorme. Mantiene un legame stretto con Mosca, ma Togliatti dimostra una capacità tattica straordinaria: in più occasioni sceglie la via del pragmatismo anziché quella dello scontro frontale, come avviene con la famosa <strong>Svolta di Salerno</strong> dell'aprile 1944, quando — di ritorno dall'Unione Sovietica — annuncia che il PCI appoggerà il governo del re e di Badoglio, rimandando a dopo la guerra la questione istituzionale della monarchia. Una mossa che sblocca la situazione politica e permette la formazione di un governo di unità nazionale.</p>
+    <p>Alle spalle del PCI, il <strong>Partito Socialista</strong> di Pietro Nenni è diviso tra una corrente riformista e una massimalista, e intrattiene con i comunisti un rapporto di alleanza che nel tempo si rivelerà sempre più problematico — e che culminerà nel 1947 con la scissione della minoranza riformista guidata da Saragat, che fonda il Partito Socialista dei Lavoratori Italiani, poi ribattezzato Partito Social-Democratico.</p>
+    <p>La grande protagonista del dopoguerra italiano è però la <strong>Democrazia Cristiana</strong>, erede del vecchio Partito Popolare. Sotto la guida di Alcide De Gasperi, che ne vuole sottolineare l'autonomia dalla Chiesa per attrarre il maggior numero di voti possibile, la DC si afferma come partito interclassista: raccoglie consensi tra i contadini, le classi popolari, la borghesia urbana e i ceti dirigenti. Il suo punto di forza è proprio questa trasversalità, che le consente di presentarsi come il partito di tutti gli italiani moderati, contrapposto alla minaccia comunista.</p>
+    <p>Ai margini del sistema si collocano il <strong>Partito d'Azione</strong> — figlio della Resistenza, ispirato all'antifascismo liberalsocialista dei fratelli Rosselli e di Piero Gobetti — che però non riesce ad attrarre la classe media e si scioglierà dopo le elezioni del 1946; il <strong>Partito Liberale</strong>, che conta su intellettuali come Benedetto Croce e Luigi Einaudi ma non riesce a trattenere i moderati, drenati verso la DC; il <strong>Partito Repubblicano</strong>, erede della tradizione mazziniana; e infine, sul versante opposto, il <strong>Movimento Sociale Italiano</strong>, in cui confluiscono i reduci del fascismo e della Repubblica di Salò, e il <strong>Fronte dell'Uomo Qualunque</strong>, fondato dal drammaturgo Guglielmo Giannini nel 1945, che esprime l'antipolitica e il qualunquismo — la difesa del «cittadino medio» contro i partiti, percepiti come lontani dalle esigenze reali. Ha un successo temporaneo, poi rapidamente si esaurisce.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il 2 giugno 1946: la scelta fondativa</h3>
+    <p>Il 2 giugno 1946 gli italiani sono chiamati a prendere due decisioni di portata storica: scegliere tra monarchia e repubblica, ed eleggere l'Assemblea Costituente che dovrà redigere la nuova carta fondamentale. È anche la prima volta nella storia d'Italia che le donne possono votare — un diritto sancito dal decreto del febbraio 1945, ma non senza resistenze. I partiti sono divisi: i comunisti temono che le donne votino per la monarchia e i partiti moderati, i cattolici temono che il voto femminile sollevi la questione del divorzio, i liberali temono vantaggio per i partiti di massa. De Gasperi, preoccupato dell'astensionismo delle donne cattoliche, riesce a far dichiarare il voto non solo un diritto ma un dovere morale. Per molte donne quell'esperienza è vissuta con emozione intensa: la segretezza del voto garantisce per la prima volta una reale indipendenza dall'autorità maschile.</p>
+    <p>La <strong>repubblica vince per soli due milioni di voti</strong> — un margine stretto che rivela quanto il paese sia diviso. Per l'Assemblea Costituente si affermano i tre grandi partiti di massa: DC prima, PSIUP seconda, PCI terza. Come capo provvisorio dello stato viene scelto Enrico De Nicola.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La Costituzione repubblicana</h3>
+    <p>L'Assemblea Costituente, composta da grandi intellettuali e politici delle più diverse estrazioni, lavora in un clima di collaborazione che risulta oggi quasi miracoloso, dato il contesto di polarizzazione politica. La <strong>Costituzione entra in vigore il 1° gennaio 1948</strong> e sostituisce lo Statuto Albertino del 1848: è ritenuta tra le più avanzate al mondo al momento della sua adozione.</p>
+    <p>Il modello scelto è quello del <strong>parlamentarismo</strong>: il governo detiene il potere esecutivo ma risponde al Parlamento, che detiene il potere legislativo ed è diviso in due Camere elette a suffragio universale. Questa scelta non è neutra: è una reazione precisa all'esperienza fascista, durante la quale il potere si era concentrato nell'esecutivo e nel Duce. I costituenti vogliono un sistema che renda strutturalmente difficile la concentrazione del potere. Il Presidente della Repubblica, eletto dalle Camere con mandato settennale, svolge un ruolo di garanzia e mediazione, non di governo effettivo. Una Corte Costituzionale ha il compito di verificare che le leggi rispettino la Carta, e il Consiglio Superiore della Magistratura garantisce l'autonomia della giustizia.</p>
+    <p>L'aspetto più innovativo è però nei <strong>principi ispiratori</strong>: la Costituzione riconosce il diritto al lavoro come valore fondante, un'idea che viene dalla Resistenza e dall'influenza della cultura di sinistra. L'articolo 41 riconosce la libertà d'impresa ma prevede ampi interventi dello stato per tutelare l'interesse collettivo — un bilanciamento consapevole tra capitalismo e istanze di giustizia sociale che anticipa il modello del welfare state europeo.</p>
+    <p>Un punto di tensione riguarda l'<strong>articolo 7</strong>, con cui la DC propone di inserire il riferimento ai Patti Lateranensi del 1929 — il concordato firmato da Mussolini con la Santa Sede — pur rispettando la laicità dello stato. La soluzione arriva ancora una volta da Togliatti, che annuncia che il PCI voterà a favore per rispetto del sentimento religioso della maggioranza degli italiani. Una scelta pragmatica che evita uno scontro paralizzante e consolida il clima collaborativo dell'Assemblea.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il Centrismo e De Gasperi (1947–1954)</h3>
+    <p>La fase della collaborazione tra i tre grandi partiti di massa si chiude bruscamente nel 1947. De Gasperi compie un viaggio negli USA che si rivela decisivo: Washington è disposta a concedere all'Italia i prestiti necessari per la ricostruzione, ma pone una condizione esplicita — le sinistre devono essere allontanate dal governo. De Gasperi forma un governo monocolore democristiano, con la collaborazione di alcuni liberali (Einaudi al bilancio, Sforza agli esteri). Nasce il <strong>centrismo</strong>: l'alleanza stabile tra DC e le forze moderate di centro — Partito Liberale, Partito Repubblicano e Partito Social-Democratico.</p>
+    <p>La prova del fuoco è il <strong>18 aprile 1948</strong>, le prime elezioni parlamentari della Repubblica. PCI e PSI si presentano uniti nel «Fronte Democratico Popolare». La DC risponde mobilitando ogni risorsa: la paura di una vittoria comunista che porterebbe l'Italia nell'orbita sovietica, l'appoggio esplicito della Chiesa e delle gerarchie ecclesiastiche, la promessa di una ripresa economica garantita dal Piano Marshall americano. La vittoria democristiana è netta. De Gasperi vince anche le due elezioni successive, e il centrismo si consolida come asse portante della vita politica italiana.</p>
+    <p>Un episodio rivela però quanto il paese sia spaccato: il <strong>14 luglio 1948</strong> uno studente di destra spara a Togliatti, che sopravvive. I comunisti vivono l'attentato come un nuovo delitto Matteotti. In tutta l'Italia del Nord esplode un'insurrezione spontanea: barricate, occupazione di fabbriche. Il PCI sceglie la via della pacificazione: Togliatti lancia via radio un appello alla calma, i dirigenti si assumono la responsabilità di riportare all'ordine i propri militanti. L'episodio ha però una conseguenza strutturale: si rompe l'unità sindacale, e dalla CGIL si separano la componente cattolica (che fonda la CISL) e le correnti socialdemocratica e repubblicana (che fondano la UIL).</p>
+
+    <div class="schema-box">
+      <h4>Le basi del consenso democristiano</h4>
+      <p>La DC costruisce il suo dominio su due pilastri che si rafforzano a vicenda. Il primo è <strong>l'America</strong>: gli USA forniscono aiuti economici concreti attraverso il Piano Marshall e rappresentano un riferimento per la cultura popolare, conquistando le nuove generazioni attraverso la musica, il cinema, i consumi. Nell'immaginario del dopoguerra scegliere la DC significa scegliere il mondo libero. Il secondo è la <strong>Chiesa cattolica</strong>: il clero è mobilitato nella lotta anticomunista, la Santa Sede decreta la scomunica per chi sostiene il comunismo, e nelle parrocchie delle aree rurali si fa politica concreta, orientando il voto delle famiglie.</p>
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il Miracolo Economico</h3>
+    <p>A metà degli anni Cinquanta l'Italia vive una trasformazione straordinaria: si trasforma in pochi anni da paese prevalentemente agricolo in potenza industriale. Il <em>Daily Mail</em> conia l'espressione «miracolo economico», e l'espressione coglie bene la rapidità e l'intensità del fenomeno.</p>
+    <p>Le ragioni sono molteplici e si intrecciano. L'Italia beneficia della ripresa economica internazionale del dopoguerra e della partecipazione al mercato comune europeo (la CEE nasce nel 1957). Lo stato interviene attivamente attraverso enti come l'IRI — creato da Mussolini nel 1933 e rilanciato nel dopoguerra per lo sviluppo siderurgico e la costruzione di infrastrutture — e l'ENI, guidato da Enrico Mattei, che costruisce una rete di relazioni con i paesi produttori di petrolio, sfidando le grandi multinazionali. Ci sono poi una manodopera abbondante e a basso costo, la riduzione delle tariffe doganali promossa da Ugo La Malfa, e la diffusione del consumo di massa per la prima volta nella storia italiana. I settori trainanti sono gli autoveicoli, la meccanica di precisione e le materie plastiche, che trovano mercati mondiali.</p>
+    <p>Il limite strutturale del miracolo è però evidente fin dall'inizio: la crescita riguarda quasi esclusivamente il <strong>triangolo industriale Torino-Milano-Genova</strong> e le regioni centro-settentrionali. Il Mezzogiorno resta escluso. Tra il 1958 e il 1963 oltre un milione e trecentomila persone lasciano il Sud per trasferirsi al Nord: un esodo che spopola il Mezzogiorno e crea nelle città industriali problemi enormi di sovraffollamento e difficoltà di integrazione per i nuovi arrivati.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il Centro-Sinistra (1962–1968)</h3>
+    <p>La stagione del centro-sinistra nasce dalla crisi del centrismo e dall'ascesa di Fanfani all'interno della DC. L'idea è di coinvolgere progressivamente i socialisti nella guida del paese, favorendo contemporaneamente il loro distacco dal PCI. Un progetto che trova il consenso anche degli USA: Washington, inizialmente diffidente, si convince che l'alleanza DC-PSI è l'unica possibilità per gestire stabilmente il contesto politico italiano senza lasciare spazio alle sinistre radicali.</p>
+    <p>I risultati più importanti della stagione riformista arrivano nel 1962: la <strong>nazionalizzazione dell'energia elettrica</strong> con la creazione dell'ENEL riduce il monopolio privato sul settore, e l'istituzione della <strong>scuola media unificata</strong> elimina la distinzione tra avviamento professionale e scuola media tradizionale, elevando l'obbligo scolastico a quattordici anni. È una riforma di portata civile enorme, che per la prima volta offre a tutti i ragazzi italiani le stesse opportunità di accesso all'istruzione secondaria.</p>
+    <p>Il centro-sinistra però non mantiene le promesse della stagione riformista. Dal 1963 in poi, con il governo di Aldo Moro come presidente del consiglio e Pietro Nenni come vicepresidente, prevale l'obiettivo della stabilità di governo sulla spinta al cambiamento. La crisi economica che si apre nello stesso anno aggrava il clima, e nel 1964 un episodio rivela le fragilità profonde del sistema: il generale De Lorenzo prende contatti con esponenti politici ostili al centro-sinistra per organizzare un possibile colpo di stato militare — il cosiddetto <strong>«Piano Solo»</strong> — che non viene realizzato ma la cui sola esistenza testimonia quanto fossero tesi gli equilibri della democrazia italiana. A questo si aggiunge il crescente uso della spesa pubblica come strumento di distribuzione di favori e privilegi attraverso rapporti illeciti tra partiti, burocrazia e interessi privati: si creano le premesse per quella diffusa corruzione che segnò profondamente la vita pubblica italiana nei decenni successivi.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SEZIONE III — GUERRA FREDDA -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="guerra-fredda">
+  <p class="section-eyebrow">Sezione III</p>
+  <h2 class="section-title">La Guerra Fredda — Il mondo bipolare</h2>
+  <p class="section-lead">La fine della Seconda guerra mondiale non porta la pace ma una nuova forma di conflitto: la contrapposizione globale tra due superpotenze che non si scontrano mai direttamente, ma dividono il mondo in sfere d'influenza e si combattono attraverso crisi, propaganda e guerre per procura.</p>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Il nuovo ordine mondiale e le sue contraddizioni</h3>
+    <p>Con la fine della guerra cambiano radicalmente gli equilibri geopolitici mondiali. L'Europa, che per secoli aveva guidato il mondo, esce dal conflitto decimata e in macerie. Al suo posto emergono due nuove superpotenze — gli Stati Uniti e l'Unione Sovietica — che non si somigliano in nulla, se non nella pretesa di offrire al resto dell'umanità un modello universale da seguire.</p>
+    <p>Gli USA escono dalla guerra in una posizione di assoluta predominanza economica: i loro territori non hanno subito danni, l'apparato produttivo è rimasto in piena efficienza, e la domanda militare ha addirittura stimolato la crescita industriale. Il possesso della bomba atomica e l'enorme complesso industriale-militare garantiscono un primato tecnologico e militare senza precedenti. Roosevelt aveva maturato durante la guerra un progetto ambizioso: costruire un nuovo ordine internazionale pacifico fondato sulla cooperazione, anche con l'URSS. Questo progetto si concretizza nella <strong>Conferenza di San Francisco</strong> del 1945, da cui nasce l'ONU con la partecipazione di cinquanta stati.</p>
+    <p>L'ONU riprende gli ideali e le finalità della vecchia Società delle Nazioni, cercando però di eliminare i limiti che ne avevano causato il fallimento. Le decisioni principali passano per il <strong>Consiglio di Sicurezza</strong>, che ha potere esecutivo e può autorizzare interventi armati: è composto da quindici membri, di cui cinque permanenti — USA, URSS, Gran Bretagna, Francia e Cina — ognuno dotato del <em>diritto di veto</em>. Questo veto è cruciale per l'URSS: senza di esso si troverebbe sistematicamente in minoranza rispetto alle democrazie occidentali. Ma è anche la condanna dell'organismo alla paralisi: ogni volta che USA e URSS si troveranno su fronti opposti, il Consiglio sarà bloccato.</p>
+    <p>La morte di Roosevelt nel 1945 è un punto di svolta. Il nuovo presidente, <strong>Harry Truman</strong>, è fortemente anticomunista e non condivide la visione del predecessore. E il contesto internazionale cambia rapidamente: l'URSS, che pure ha perso oltre venti milioni di persone nella guerra e deve ricostruire un paese devastato, non intende rinunciare al ruolo di guida del mondo comunista né accettare passivamente l'egemonia americana.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La contrapposizione ideologica</h3>
+    <p>Al cuore della Guerra Fredda c'è uno scontro tra due sistemi di valori radicalmente incompatibili, che ciascuno vuole estendere al resto del mondo. Non si tratta di una mera rivalità di potere: è una guerra di civiltà, nel senso che entrambe le superpotenze credono genuinamente di rappresentare il futuro dell'umanità.</p>
+
+    <div class="dual">
+      <div class="schema-box left">
+        <h4>🇺🇸 Blocco occidentale</h4>
+        <ul>
+          <li>Sistema democratico e liberale, pluralismo politico</li>
+          <li>Primato dei diritti individuali</li>
+          <li>Proprietà privata e libera iniziativa economica</li>
+          <li>Mercati aperti e libero scambio internazionale</li>
+          <li>Libertà di stampa e di opinione</li>
+        </ul>
+      </div>
+      <div class="schema-box right">
+        <h4>🇷🇺 Blocco orientale</h4>
+        <ul>
+          <li>Partito unico comunista, nessun pluralismo</li>
+          <li>Collettivismo e subordinazione dell'individuo</li>
+          <li>Nazionalizzazione e pianificazione economica</li>
+          <li>Economia chiusa e autosufficiente</li>
+          <li>Controllo dell'informazione e repressione del dissenso</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>Questa contrapposizione porta alla formazione di un nuovo ordine mondiale <strong>bipolare</strong>: un sistema internazionale in cui le politiche di USA e URSS esercitano un'influenza determinante su gran parte del pianeta. Ogni crisi locale — dalla Grecia alla Corea, dal Vietnam all'Angola — diventa automaticamente un campo di battaglia della rivalità globale tra i due blocchi.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il nuovo ordine economico: Bretton Woods</h3>
+    <p>Prima ancora che la Guerra Fredda si consolidi come sistema, gli USA provvedono a riorganizzare l'economia mondiale in modo che favorisca la propria egemonia. <span class="dtag">Luglio 1944</span> La <strong>Conferenza di Bretton Woods</strong> definisce le regole dei rapporti economici e finanziari internazionali del dopoguerra: il dollaro — unica moneta convertibile in oro — diventa la valuta di riferimento mondiale, sancendo la supremazia economica americana. Vengono create tre istituzioni fondamentali: il <strong>Fondo Monetario Internazionale</strong> (FMI), con il compito di garantire la stabilità dei tassi di cambio; la <strong>Banca Mondiale</strong>, che concede prestiti a lungo termine agli stati più danneggiati per ricostruire il sistema produttivo; e il sistema del <strong>GATT</strong>, che ha l'obiettivo di liberalizzare i traffici economici abbattendo le tariffe doganali.</p>
+    <p>L'URSS partecipa alla conferenza ma non ratifica gli accordi: è il segnale di una diffidenza crescente che presto si trasformerà in rottura aperta. Mosca costruisce invece un sistema economico chiuso e autosufficiente, da estendere ai paesi della propria sfera di influenza.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La cortina di ferro e le prime crisi</h3>
+    <p>Il deterioramento dei rapporti tra le due superpotenze segue una traiettoria rapida e inesorabile. <span class="dtag">Febbraio 1946</span> Stalin preannuncia un inevitabile conflitto tra mondo comunista e mondo capitalista. <span class="dtag">Marzo 1946</span> Winston Churchill, in un famoso discorso a Fulton nel Missouri, afferma che da Stettino sul Baltico a Trieste sull'Adriatico è calata una <strong>«cortina di ferro»</strong> a dividere l'Europa: da un lato le democrazie occidentali, dall'altro i regimi comunisti filosovietici. L'immagine è potente e precisa: in pochi mesi diventa il simbolo della divisione del mondo.</p>
+    <p>Le prime crisi concrete non tardano ad arrivare. <span class="dtag">1946</span> L'URSS fa pressioni sulla <strong>Turchia</strong> per ottenere il controllo dello stretto dei Dardanelli, punto strategico fondamentale per il commercio internazionale. Gli USA offrono sostegno a Ankara, che respinge le pretese sovietiche. È la prima dimostrazione che Washington è disposta a intervenire direttamente per contenere l'espansionismo russo.</p>
+    <p>Più complicata è la situazione in <strong>Grecia</strong>, dove dal 1944 è in corso una guerra civile tra forze monarchiche e partigiani comunisti. Churchill aveva già cercato di neutralizzare la guerriglia comunista, ma quando le difficoltà finanziarie britanniche mettono in pericolo il sostegno alle forze di destra, è Truman a intervenire con aiuti militari e finanziari. Il partito comunista viene dichiarato fuorilegge e la Grecia entra nel blocco occidentale.</p>
+
+    <div class="pull blue">
+      <strong>La Dottrina Truman (1947)</strong>
+      Truman espone formalmente i fondamenti della nuova politica estera americana: gli USA, in quanto sostenitori della libertà e modello di democrazia, hanno il dovere di aiutare i popoli liberi a costruire il proprio destino, e devono quindi intervenire ovunque si presenti il pericolo di espansione del comunismo. È la base teorica della strategia del <em>containment</em> (contenimento), elaborata dal diplomatico Kennan. Il giornalista Walter Lippmann conia in questo periodo l'espressione «guerra fredda» per descrivere la contrapposizione che si sta cristallizzando.
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il Piano Marshall e la risposta sovietica</h3>
+    <p><span class="dtag green">Giugno 1947</span> Il generale George Marshall illustra le linee del <strong>Programma per la Ricostruzione Europea</strong>, che passerà alla storia con il suo nome. Si tratta di un piano quadriennale di aiuti colossali all'Europa: l'85% in beni e contributi gratuiti, il 15% in prestiti a condizioni agevolate. La logica è duplice: da un lato strategica, perché un'Europa in miseria è terreno fertile per i partiti comunisti; dall'altro economica, perché l'industria americana ha bisogno di mercati floridi per smaltire la sovrapproduzione evitando una nuova grande depressione.</p>
+    <p>Gli USA avevano offerto gli aiuti anche ai paesi dell'Europa orientale e all'URSS stessa — una mossa tattica che metteva Mosca in difficoltà. Stalin, però, ordina di rifiutare: accettare i finanziamenti americani avrebbe significato aprire le economie dei paesi satelliti all'influenza occidentale. I partiti comunisti di tutta Europa ricevono la direttiva di denunciare il Piano Marshall come strumento di imperialismo — una propaganda che però attecchisce poco, perché le popolazioni europee sono attratte dalla speranza concreta del benessere.</p>
+    <p>Una conseguenza positiva del Piano è che esso impone ai paesi beneficiari di coordinarsi: nasce nel 1948 l'<strong>OECE</strong> (Organizzazione Europea di Cooperazione Economica), primo nucleo di quella integrazione europea che porterà poi alla CEE nel 1957. La risposta sovietica è il <strong>Kominform</strong>, creato nel 1947 per coordinare i partiti comunisti europei secondo le direttive di Mosca, e il <strong>Comecon</strong> del 1949, sistema di cooperazione economica chiusa tra URSS e stati satelliti, con il rublo come moneta di riferimento.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">La questione tedesca e il blocco di Berlino</h3>
+    <p>Il campo di battaglia più simbolico della Guerra Fredda è la Germania, divisa in quattro zone di occupazione. USA, Gran Bretagna e Francia avviano nelle loro zone un processo di denazificazione e di rinascita democratica: integrano la Germania nel Piano Marshall e nell'OECE, e avviano una riforma monetaria. Sta nascendo di fatto uno stato tedesco occidentale autonomo. Per l'URSS si tratta di una violazione degli accordi di Potsdam e di una minaccia diretta alla propria sfera di influenza.</p>
+    <p><span class="dtag red">Giugno 1948</span> I sovietici reagiscono con il <strong>blocco di Berlino</strong>: rendono inaccessibili tutti i collegamenti fluviali e stradali tra la Berlino Ovest — che si trova in pieno territorio sovietico — e il resto della Germania. L'obiettivo è affamare la popolazione e le truppe di occupazione occidentali, costringendole ad abbandonare la città. È la <strong>prima grande crisi della Guerra Fredda</strong>: per la prima volta si corre il rischio concreto di uno scontro armato diretto tra le due superpotenze.</p>
+    <p>Gli Alleati rispondono con un massiccio <strong>ponte aereo</strong>: per oltre un anno riforniscono Berlino Ovest interamente via aerea, in un'operazione logistica senza precedenti. Agli occhi dell'opinione pubblica mondiale, Berlino diventa il simbolo della resistenza del mondo libero contro il comunismo. <span class="dtag">Maggio 1949</span> L'URSS interrompe il blocco: non ha raggiunto alcun risultato e ha subito una pesante sconfitta sul piano del prestigio internazionale.</p>
+    <p>Il fallimento del blocco accelera la divisione definitiva della Germania. <span class="dtag">1949</span> Nasce la <strong>BRD</strong> (Repubblica Federale Tedesca, capitale Bonn), stato liberal-democratico orientato verso l'Occidente, e la <strong>DDR</strong> (Repubblica Democratica Tedesca, capitale Berlino Est), stato a partito unico filosovietico. La Germania perde la propria unità nazionale per quarant'anni. Berlino Ovest, enclave nel territorio della DDR, diventa la «vetrina del capitalismo»: il suo compito è dimostrare la superiorità del sistema democratico su quello comunista, e lo fa egregiamente — tanto che il flusso di profughi dalla Germania dell'Est verso Ovest non si fermerà mai, fino a che nel 1961 la DDR non costruirà il Muro di Berlino per tappare la falla.</p>
+    <p>Sotto la guida del cancelliere cristiano-democratico <strong>Adenauer</strong>, la BRD avvia una straordinaria ricostruzione economica: gli USA rinunciano a richiedere il pagamento dei danni di guerra, e la Germania occidentale diventa in pochi anni la potenza economica trainante dell'Europa, con il marco come valuta più forte del continente. La DDR, priva di aiuti analoghi al Piano Marshall e gravata dalle riparazioni di guerra pretese dall'URSS, soffre di una rinascita economica assai più lenta e faticosa.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Le alleanze militari</h3>
+    <p>La cristallizzazione dei due blocchi trova espressione anche sul piano militare. <span class="dtag blue">Aprile 1949</span> Nasce il <strong>Patto Atlantico</strong> e si istituisce la <strong>NATO</strong> (Organizzazione del Trattato dell'Atlantico del Nord): un'alleanza militare a scopo difensivo tra USA, Canada, Gran Bretagna, Francia, Olanda, Lussemburgo, Belgio, Italia, Portogallo, Norvegia, Danimarca e Islanda, a cui si aggiungono poi Grecia e Turchia. La NATO si dota di forze armate comuni dislocate in basi europee, creando di fatto un fronte militare permanente. Nel 1955 l'ingresso della BRD nella NATO — percepito dall'URSS come una pericolosa rimilitarizzazione della Germania — spinge i sovietici a rispondere con il <strong>Patto di Varsavia</strong>, sistema difensivo speculare che unisce l'URSS agli stati satelliti dell'Europa orientale.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">Il blocco orientale: la sovietizzazione</h3>
+    <p>Nonostante a Jalta Stalin si fosse impegnato a rispettare la volontà dei popoli liberati dall'Armata Rossa, procede sistematicamente a imporre il comunismo in tutta l'Europa orientale. La logica è chiara: l'URSS ha bisogno di un cordone di governi affini e alleati che la separino dal mondo occidentale. Gli stati dell'Europa dell'Est — Polonia, Cecoslovacchia, Ungheria, Romania, Bulgaria, Albania — vengono trasformati in <strong>stati satelliti</strong>: formalmente indipendenti, di fatto controllati direttamente da Mosca.</p>
+    <p>Il meccanismo è sempre lo stesso: imposizione di governi a partito unico comunista, abolizione di tutti gli altri partiti, violente epurazioni all'interno degli stessi partiti comunisti per sostituire i funzionari autonomi con uomini fedeli alle direttive di Mosca, nazionalizzazione delle banche, collettivizzazione delle terre, cancellazione delle libertà sindacali. Questi stati vengono definiti «democrazie popolari» ma sono dittature a partito unico sottoposte a un regime di terrore e violenza.</p>
+    <p>Il caso più eclatante è quello della <strong>Cecoslovacchia</strong>, il paese più industrializzato e democraticamente radicato del blocco, con forti legami culturali con l'Occidente. Dalle elezioni del 1946 nasce un governo di coalizione che vuole fare da «cerniera» tra i due blocchi. Ma nel 1948 i rapporti si deteriorano: le forze socialdemocratiche vogliono accettare gli aiuti del Piano Marshall, il che contrasta con l'imposizione di Mosca di rifiutarli. Si mette in atto una campagna violenta contro i ministri contrari: dodici di loro si dimettono, vengono sostituiti da comunisti, e il primo ministro Gottwald impone una nuova costituzione filosovietica. Il <strong>Colpo di Praga</strong> trasforma la Cecoslovacchia in un'altra democrazia popolare.</p>
+
+    <details>
+      <summary>La sfida di Tito: la Iugoslavia fuori dal blocco</summary>
+      <div class="acc-body">
+        <p>La Iugoslavia rappresenta un'eccezione significativa all'interno del blocco orientale. Il governo comunista di Tito ha liberato il paese dai nazifascisti senza l'intervento dell'Armata Rossa, e può quindi contare su un forte consenso popolare autonomo. I comunisti iugoslavi non accettano di diventare uno stato satellite: nel 1947 si apre una rottura aperta con Mosca, e la Iugoslavia viene espulsa dal Kominform con l'accusa di deviazione nazionalista.</p>
+        <p>Le difficoltà economiche che ne derivano — la gran parte delle esportazioni era diretta verso l'URSS — spingono Tito a rafforzare le relazioni con l'Occidente e con i Paesi Non Allineati. Ma soprattutto Tito elabora un modello alternativo di socialismo: invece della centralizzazione statalista sovietica, introduce un sistema di <strong>autogestione</strong> delle imprese da parte dei lavoratori, che si autogestiscono attraverso forme cooperative e di proprietà collettiva. È un tentativo originale e coraggioso di costruire una via tra i due blocchi.</p>
+      </div>
+    </details>
+
+    <div class="ornament">· · ·</div>
+
+    <h3 class="subsection-title">L'URSS nel dopoguerra: potenza e fragilità</h3>
+    <p>L'URSS esce dalla guerra con un enorme prestigio nel mondo socialista — ha combattuto contro il nazifascismo, ha il maggiore esercito europeo — ma in una situazione economica devastante: venti milioni di morti, infrastrutture distrutte, industria civile azzerata. Può sfidare gli USA sul piano militare e ideologico, ma non su quello economico.</p>
+    <p>La risposta di Stalin è un'industrializzazione forzata, con priorità assoluta all'industria pesante e alla ricerca militare. <span class="dtag red">1949</span> L'URSS si dota della bomba atomica, rompendo il monopolio americano e cambiando radicalmente gli equilibri strategici globali: da questo momento in poi nessuna delle due superpotenze può permettersi uno scontro diretto senza rischiare la distruzione reciproca — il deterrente nucleare è la condizione paradossale che garantisce la «pace» della Guerra Fredda. I risultati economici vengono raggiunti però al prezzo di una durissima repressione di ogni forma di dissenso: il culto della personalità di Stalin, la polizia segreta, i gulag per i dissidenti sono gli strumenti di un sistema che funziona attraverso il terrore.</p>
+    <p>Alla morte di Stalin nel 1953 si apre una fase nuova, ma i meccanismi fondamentali del confronto bipolare — la corsa agli armamenti, la competizione ideologica, la divisione del mondo in sfere d'influenza — restano immutati per decenni, fino al crollo del Muro di Berlino nel 1989.</p>
+  </div>
+</section>
+
+</main>
+
+<footer style="background: var(--ink); color: #6a6254; padding: 32px 40px; text-align: center; margin-top: 60px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;">
+  Schema storico &nbsp;·&nbsp; Shoah · Dopoguerra italiano · Guerra Fredda
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15 });
+  sections.forEach(s => obs.observe(s));
+  navLinks.forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
